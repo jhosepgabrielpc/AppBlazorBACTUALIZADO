@@ -1,0 +1,44 @@
+﻿@page "/formlibro"
+
+@inject NavigationManager navigationManager
+<h3>LibroFormPage</h3>
+
+<EditForm Model="@olibroFormCLS" OnValidSubmit="@guardar">
+    <DataAnnotationsValidator />
+    <div class="mt-3">
+        <label>Id LIbro</label>
+        <InputNumber class="form-control" @bind-Value="olibroFormCLS.idlibro" />
+        <ValidationMessage For="(() => olibroFormCLS.idlibro)" />
+    </div>
+    <div class="mt-3">
+        <label>Titulo</label>
+        <InputText class="form-control" @bind-Value="olibroFormCLS.titulo" />
+        <ValidationMessage For="(() => olibroFormCLS.titulo)" />
+    </div>
+    <div class="mt-3">
+        <label>Resumen</label>
+        <InputTextArea class="form-control" @bind-Value="olibroFormCLS.resumen" />
+        <ValidationMessage For="(() => olibroFormCLS.resumen)" />
+    </div>
+    <div>
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <button class="btn btn-danger" @onclick="@regresar">Regresar</button>
+    </div>
+</EditForm>
+
+@code {
+    [Parameter]
+    public int id { get; set; }
+
+    public LibroFormCLS olibroFormCLS { get; set; } = new LibroFormCLS();
+
+    private void guardar()
+    {
+        Console.WriteLine("Guardando");
+    }
+
+    private void regresar()
+    {
+        navigationManager.NavigateTo("Libro");
+    }
+}
